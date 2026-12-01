@@ -1,64 +1,96 @@
 <div align="center">
 
-# 👋 Hi, I'm **Vaibhav Upare**
-### **DevOps & Cloud Engineer • Infrastructure Automator**
+# `vaibhav@cloud-control-plane:~$` **Vaibhav Upare**
+### **Cloud Infrastructure • Kubernetes Orchestration • Zero-Touch CI/CD**
 
-*Automate what can be automated • Monitor what matters • Build systems that scale*
-
-[![Profile Views](https://komarev.com)](https://github.com)
-[![LinkedIn](https://shields.io)](https://linkedin.com)
-[![Hashnode](https://shields.io)](https://hashnode.dev)
-[![Email](https://shields.io)](mailto:vaibhavupare757@gmail.com)
+**[LinkedIn](https://linkedin.com)** `|` **[Hashnode](https://hashnode.dev)** `|` **[Email](mailto:vaibhavupare757@gmail.com)**
 
 </div>
 
----
-
-### ⚡ `whoami`
-
-```yaml
-role: DevOps & Cloud Engineer
-mission: "Build resilient cloud infrastructure & zero-touch CI/CD pipelines."
-focus:
-  - Cloud Architecture (AWS, GCP, Azure)
-  - Container Orchestration (Docker, Kubernetes, Helm)
-  - Infrastructure as Code & CI/CD (Terraform, Jenkins, GitHub Actions)
-  - Observability & Reliability (Prometheus, Grafana, Linux)
-```
+> [!IMPORTANT]
+> **SYSTEM STATUS: `ONLINE`** — Engineering resilient multi-cloud environments, declarative GitOps pipelines, and self-healing container platforms.
 
 ---
 
-### 🛠️ Tech Arsenal
-
-| Domain | Stack |
-| :--- | :--- |
-| **☁️ Cloud** | ![AWS](https://shields.io) ![GCP](https://shields.io) ![Azure](https://shields.io) |
-| **🐳 Containers** | ![Docker](https://shields.io) ![Kubernetes](https://shields.io) ![Helm](https://shields.io) |
-| **⚙️ CI/CD & IaC** | ![Terraform](https://shields.io) ![Jenkins](https://shields.io) ![GitHub Actions](https://shields.io) |
-| **📊 Monitoring** | ![Prometheus](https://shields.io) ![Grafana](https://shields.io) |
-| **🐧 Systems & DB** | ![Linux](https://shields.io) ![Bash](https://shields.io) ![Python](https://shields.io) ![PostgreSQL](https://shields.io) ![MongoDB](https://shields.io) |
-
----
-
-### 🏗️ Cloud-Native Workflow
+### 🧭 Production Architecture Blueprint
 
 ```mermaid
-flowchart LR
-    Code[💻 Code] --> Git[🔀 GitHub] --> CI[⚙️ Jenkins / Actions] --> Docker[🐳 Docker] --> K8s[☸️ Kubernetes] --> Cloud[☁️ AWS / GCP] --> Mon[📊 Prometheus & Grafana]
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#38bdf8', 'lineColor': '#38bdf8', 'secondaryColor': '#1e293b', 'tertiaryColor': '#0f172a'}}}%%
+graph TB
+    subgraph DevSecOps["🛡️ CI / GitOps Control Plane"]
+        Git["GitHub Repo"] --> Actions["GitHub Actions / Jenkins"]
+        Actions --> Scan["Security & Lint Checks"]
+        Scan --> Build["Multi-Stage Docker Build"]
+    end
+
+    subgraph Runtime["☸️ Cloud Runtime (AWS / GCP / Azure)"]
+        Build --> Registry["Container Registry"]
+        Registry --> Argo["Kubernetes Cluster"]
+        Argo --> Ingress["Ingress / Load Balancer"]
+    end
+
+    subgraph Telemetry["📡 Observability Stack"]
+        Argo -.-> Prom["Prometheus Metrics"]
+        Prom --> Graf["Grafana Dashboards & Alerts"]
+    end
 ```
 
 ---
 
-### ✍️ Latest Hashnode Articles
+### 🗂️ Interactive Engineering Runbooks
 
-<!-- BLOG-POST-LIST:START -->
-- *Writing in progress — check out [my Hashnode blog](https://hashnode.dev)!*
-<!-- BLOG-POST-LIST:END -->
+<details>
+<summary><b>☁️ 1. Cloud & Infrastructure as Code (Click to expand)</b></summary>
+<br/>
+
+* **Cloud Providers:** `AWS` (EC2, VPC, IAM, EKS, S3), `GCP` (GKE, Compute Engine), `Azure`
+* **Provisioning & State:** `Terraform` (modular architectures, remote state locking), `Linux` administration
+* **Core Focus:** High-availability VPC design, least-privilege IAM security, and reproducible environments.
+</details>
+
+<details>
+<summary><b>🐳 2. Containers, Kubernetes & Delivery (Click to expand)</b></summary>
+<br/>
+
+* **Orchestration:** `Kubernetes` (Deployments, StatefulSets, Services, Ingress, HPA autoscaling)
+* **Packaging & Runtime:** `Docker` (distroless & multi-stage builds), `Helm`
+* **CI/CD Automation:** `GitHub Actions`, `Jenkins`, `Bash`, `Python`
+</details>
+
+<details>
+<summary><b>📊 3. Observability & Data Layer (Click to expand)</b></summary>
+<br/>
+
+* **Monitoring & Alerting:** `Prometheus` (PromQL, exporters), `Grafana` (custom SLO/SLI dashboards)
+* **Databases:** `PostgreSQL`, `MySQL`, `MongoDB`
+* **Core Focus:** Proactive anomaly detection, log aggregation, and minimizing Mean Time to Recovery (MTTR).
+</details>
 
 ---
 
-### 🐍 Contribution Activity
+### ⚡ Live Automated Repository Feed
+
+*Updated automatically every 24 hours via GitHub Actions GraphQL pipeline:*
+
+<!-- REPO-FEED:START -->
+
+| Repository | Description | Language | Stars | Updated |
+| :--- | :--- | :---: | :---: | :---: |
+| *Awaiting first GitHub Actions sync...* | — | — | — | — |
+<!-- REPO-FEED:END -->
+
+---
+
+### 📡 Recent GitHub Activity
+
+<!-- ACTIVITY-FEED:START -->
+- *Run the GitHub Action workflow to populate live activity...*
+<!-- ACTIVITY-FEED:END -->
+
+---
+
+### 🐍 Contribution Telemetry
 
 <div align="center">
-  <img src="https://githubusercontent.com" width="95%" alt="Contribution Snake" />
+  <img src="https://githubusercontent.com" width="95%" alt="Contribution Telemetry" />
 </div>
