@@ -1,14 +1,15 @@
 <div align="center">
-  <img src="https://vercel.app" width="100%" />
 
-  <img src="https://demolab.com" alt="Typing SVG" />
+# 👋 Hi, I'm **Vaibhav Upare**
+### **DevOps & Cloud Engineer • Infrastructure Automator**
 
-  <p>
-    <img src="https://komarev.com" />
-    <a href="https://linkedin.com"><img src="https://shields.io" /></a>
-    <a href="https://hashnode.dev"><img src="https://shields.io" /></a>
-    <a href="mailto:vaibhavupare757@gmail.com"><img src="https://shields.io" /></a>
-  </p>
+*Automate what can be automated • Monitor what matters • Build systems that scale*
+
+[![Profile Views](https://komarev.com)](https://github.com)
+[![LinkedIn](https://shields.io)](https://linkedin.com)
+[![Hashnode](https://shields.io)](https://hashnode.dev)
+[![Email](https://shields.io)](mailto:vaibhavupare757@gmail.com)
+
 </div>
 
 ---
@@ -18,21 +19,24 @@
 ```yaml
 role: DevOps & Cloud Engineer
 mission: "Build resilient cloud infrastructure & zero-touch CI/CD pipelines."
-stack:
-  cloud: [AWS, GCP, Azure]
-  containers: [Docker, Kubernetes, Helm]
-  cicd_iac: [Jenkins, GitHub Actions, Terraform]
-  observability: [Prometheus, Grafana]
-  scripting: [Linux, Bash, Python]
+focus:
+  - Cloud Architecture (AWS, GCP, Azure)
+  - Container Orchestration (Docker, Kubernetes, Helm)
+  - Infrastructure as Code & CI/CD (Terraform, Jenkins, GitHub Actions)
+  - Observability & Reliability (Prometheus, Grafana, Linux)
 ```
 
 ---
 
 ### 🛠️ Tech Arsenal
 
-<div align="center">
-  <img src="https://skillicons.dev" />
-</div>
+| Domain | Stack |
+| :--- | :--- |
+| **☁️ Cloud** | ![AWS](https://shields.io) ![GCP](https://shields.io) ![Azure](https://shields.io) |
+| **🐳 Containers** | ![Docker](https://shields.io) ![Kubernetes](https://shields.io) ![Helm](https://shields.io) |
+| **⚙️ CI/CD & IaC** | ![Terraform](https://shields.io) ![Jenkins](https://shields.io) ![GitHub Actions](https://shields.io) |
+| **📊 Monitoring** | ![Prometheus](https://shields.io) ![Grafana](https://shields.io) |
+| **🐧 Systems & DB** | ![Linux](https://shields.io) ![Bash](https://shields.io) ![Python](https://shields.io) ![PostgreSQL](https://shields.io) ![MongoDB](https://shields.io) |
 
 ---
 
@@ -45,23 +49,16 @@ flowchart LR
 
 ---
 
-### ✍️ Latest Hashnode Articles & 📊 Live Metrics
+### ✍️ Latest Hashnode Articles
 
-<table>
-  <tr>
-    <td width="52%" valign="top">
-      <h4>📝 Recent Writing</h4>
-      <!-- BLOG-POST-LIST:START -->
+<!-- BLOG-POST-LIST:START -->
 - *Writing in progress — check out [my Hashnode blog](https://hashnode.dev)!*
 <!-- BLOG-POST-LIST:END -->
-    </td>
-    <td width="48%" align="center" valign="middle">
-      <img src="https://herokuapp.com" width="100%" />
-    </td>
-  </tr>
-</table>
+
+---
+
+### 🐍 Contribution Activity
 
 <div align="center">
   <img src="https://githubusercontent.com" width="95%" alt="Contribution Snake" />
-  <img src="https://vercel.app" width="100%" />
 </div>
