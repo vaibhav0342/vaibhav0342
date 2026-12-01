@@ -18,34 +18,66 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Fetch Latest Hashnode Posts via GraphQL API
+      - name: Fetch Latest Hashnode Posts & Update README
         run: |
-          RESPONSE=$(curl -s -X POST https://hashnode.com \
-            -H "Content-Type: application/json" \
-            -d '{"query":"query { publication(host: \"vaibhav342.hashnode.dev\") { posts(first: 4) { edges { node { title url } } } } }"}')
+          python3 - << 'EOF'
+          import json
+          import re
+          import urllib.request
 
-          POSTS=$(echo "$RESPONSE" | jq -r '.data.publication.posts.edges[]? | "- [\(.node.title)](\(.node.url))"')
+          url = "https://gql.hashnode.com"
+          query = """
+          query {
+            publication(host: "vaibhav342.hashnode.dev") {
+              posts(first: 4) {
+                edges {
+                  node {
+                    title
+                    url
+                  }
+                }
+              }
+            }
+          }
+          """
 
-          if [ -z "$POSTS" ]; then
-            POSTS="- *No published articles found yet — check back soon!*"
-          fi
+          posts_md = "- *Writing in progress — check out [my Hashnode blog](https://hashnode.dev)!*"
 
-          python3 -c '
-          import re, os
+          try:
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps({"query": query}).encode("utf-8"),
+                  headers={
+                      "Content-Type": "application/json",
+                      "User-Agent": "Mozilla/5.0"
+                  }
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+                  pub = (data.get("data") or {}).get("publication")
+                  if pub and pub.get("posts", {}).get("edges"):
+                      lines = [
+                          f"- [{edge['node']['title']}]({edge['node']['url']})"
+                          for edge in pub["posts"]["edges"]
+                      ]
+                      if lines:
+                          posts_md = "\n".join(lines)
+          except Exception as e:
+              print(f"Warning: Could not fetch posts ({e}), using fallback.")
+
           with open("README.md", "r", encoding="utf-8") as f:
               content = f.read()
-          posts = os.environ["POSTS"]
+
           updated = re.sub(
               r"(<!-- BLOG-POST-LIST:START -->).*?(<!-- BLOG-POST-LIST:END -->)",
-              rf"\1\n{posts}\n\2",
+              rf"\1\n{posts_md}\n\2",
               content,
               flags=re.DOTALL
           )
+
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(updated)
-          '
-        env:
-          POSTS: ${{ env.POSTS }}
+          EOF
 
       - name: Commit & Push Updated README
         run: |
