@@ -1,8 +1,9 @@
-name: Automate Profile README
+name: Live Profile Control Plane
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    # Runs automatically every 12 hours
+    - cron: '0 */12 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -12,71 +13,104 @@ permissions:
   contents: write
 
 jobs:
-  update-blog-posts:
+  sync-profile-telemetry:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Fetch Latest Hashnode Posts & Update README
+      - name: Fetch Live Repos & Activity via GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
         run: |
           python3 - << 'EOF'
           import json
+          import os
           import re
           import urllib.request
+          from datetime import datetime
 
-          url = "https://gql.hashnode.com"
-          query = """
-          query {
-            publication(host: "vaibhav342.hashnode.dev") {
-              posts(first: 4) {
-                edges {
-                  node {
-                    title
-                    url
-                  }
-                }
-              }
-            }
+          token = os.environ["GITHUB_TOKEN"]
+          user = os.environ["USERNAME"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "Profile-Control-Plane"
           }
-          """
 
-          posts_md = "- *Writing in progress — check out [my Hashnode blog](https://hashnode.dev)!*"
-
-          try:
-              req = urllib.request.Request(
-                  url,
-                  data=json.dumps({"query": query}).encode("utf-8"),
-                  headers={
-                      "Content-Type": "application/json",
-                      "User-Agent": "Mozilla/5.0"
-                  }
-              )
+          def fetch_json(url):
+              req = urllib.request.Request(url, headers=headers)
               with urllib.request.urlopen(req, timeout=15) as resp:
-                  data = json.loads(resp.read().decode("utf-8"))
-                  pub = (data.get("data") or {}).get("publication")
-                  if pub and pub.get("posts", {}).get("edges"):
-                      lines = [
-                          f"- [{edge['node']['title']}]({edge['node']['url']})"
-                          for edge in pub["posts"]["edges"]
-                      ]
-                      if lines:
-                          posts_md = "\n".join(lines)
-          except Exception as e:
-              print(f"Warning: Could not fetch posts ({e}), using fallback.")
+                  return json.loads(resp.read().decode("utf-8"))
 
+          # 1. Fetch Top 5 Recently Pushed Public Repos
+          repos_url = f"https://github.com{user}/repos?sort=pushed&per_page=10&type=owner"
+          repos = [r for r in fetch_json(repos_url) if not r.get("fork") and r["name"].lower() != user.lower()][:5]
+
+          repo_rows = [
+              "| Repository | Description | Language | Stars | Updated |",
+              "| :--- | :--- | :---: | :---: | :---: |"
+          ]
+          for r in repos:
+              name = f"[**{r['name']}**]({r['html_url']})"
+              desc = (r.get("description") or "Cloud & DevOps implementation").replace("|", "-")
+              if len(desc) > 65:
+                  desc = desc[:62] + "..."
+              lang = f"`{r['language']}`" if r.get("language") else "`Shell/Docs`"
+              stars = f"⭐ {r['stargazers_count']}"
+              updated = datetime.strptime(r["pushed_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%b %d, %Y")
+              repo_rows.append(f"| {name} | {desc} | {lang} | {stars} | {updated} |")
+
+          repo_table = "\n".join(repo_rows)
+
+          # 2. Fetch Latest 5 Public Activity Events
+          events_url = f"https://github.com{user}/events/public?per_page=15"
+          events = fetch_json(events_url)
+          activity_lines = []
+
+          for ev in events:
+              etype = ev.get("type")
+              repo_name = ev["repo"]["name"]
+              repo_link = f"[{repo_name}](https://github.com{repo_name})"
+              if etype == "PushEvent":
+                  count = len(ev.get("payload", {}).get("commits", []))
+                  activity_lines.append(f"- 🚀 Pushed **{count}** commit(s) to {repo_link}")
+              elif etype == "CreateEvent":
+                  ref_type = ev.get("payload", {}).get("ref_type", "repository")
+                  activity_lines.append(f"- ✨ Created new {ref_type} in {repo_link}")
+              elif etype == "PullRequestEvent":
+                  action = ev.get("payload", {}).get("action", "updated")
+                  activity_lines.append(f"- 🔀 {action.capitalize()} a pull request in {repo_link}")
+              elif etype == "WatchEvent":
+                  activity_lines.append(f"- ⭐ Starred {repo_link}")
+              if len(activity_lines) == 5:
+                  break
+
+          if not activity_lines:
+              activity_lines = ["- 🛠️ Building and automating cloud infrastructure..."]
+
+          activity_md = "\n".join(activity_lines)
+
+          # 3. Update README.md
           with open("README.md", "r", encoding="utf-8") as f:
               content = f.read()
 
-          updated = re.sub(
-              r"(<!-- BLOG-POST-LIST:START -->).*?(<!-- BLOG-POST-LIST:END -->)",
-              rf"\1\n{posts_md}\n\2",
+          content = re.sub(
+              r"(<!-- REPO-FEED:START -->).*?(<!-- REPO-FEED:END -->)",
+              rf"\1\n{repo_table}\n\2",
+              content,
+              flags=re.DOTALL
+          )
+          content = re.sub(
+              r"(<!-- ACTIVITY-FEED:START -->).*?(<!-- ACTIVITY-FEED:END -->)",
+              rf"\1\n{activity_md}\n\2",
               content,
               flags=re.DOTALL
           )
 
           with open("README.md", "w", encoding="utf-8") as f:
-              f.write(updated)
+              f.write(content)
           EOF
 
       - name: Commit & Push Updated README
@@ -84,7 +118,7 @@ jobs:
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
           git add README.md
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: update latest Hashnode posts" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(profile): sync live telemetry" && git push)
 
   generate-snake:
     runs-on: ubuntu-latest
@@ -94,7 +128,6 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
       - name: Push Snake SVG to Output Branch
