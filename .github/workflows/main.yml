@@ -2,9 +2,8 @@ name: Automate Profile README
 
 on:
   schedule:
-    # Runs every day at 00:00 UTC
     - cron: '0 0 * * *'
-  workflow_dispatch: # Allows manual run from the Actions tab
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -19,12 +18,41 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Update README with Latest Hashnode Posts
-        uses: gautamkrishnar/blog-post-workflow@v1
-        with:
-          feed_list: "https://hashnode.dev"
-          max_post_count: 4
-          comment_tag_name: "BLOG-POST-LIST"
+      - name: Fetch Latest Hashnode Posts via GraphQL API
+        run: |
+          RESPONSE=$(curl -s -X POST https://hashnode.com \
+            -H "Content-Type: application/json" \
+            -d '{"query":"query { publication(host: \"vaibhav342.hashnode.dev\") { posts(first: 4) { edges { node { title url } } } } }"}')
+
+          POSTS=$(echo "$RESPONSE" | jq -r '.data.publication.posts.edges[]? | "- [\(.node.title)](\(.node.url))"')
+
+          if [ -z "$POSTS" ]; then
+            POSTS="- *No published articles found yet — check back soon!*"
+          fi
+
+          python3 -c '
+          import re, os
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+          posts = os.environ["POSTS"]
+          updated = re.sub(
+              r"(<!-- BLOG-POST-LIST:START -->).*?(<!-- BLOG-POST-LIST:END -->)",
+              rf"\1\n{posts}\n\2",
+              content,
+              flags=re.DOTALL
+          )
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(updated)
+          '
+        env:
+          POSTS: ${{ env.POSTS }}
+
+      - name: Commit & Push Updated README
+        run: |
+          git config --local user.email "github-actions[bot]@://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: update latest Hashnode posts" && git push)
 
   generate-snake:
     runs-on: ubuntu-latest
