@@ -94,10 +94,13 @@ flowchart LR
 *Updated automatically every 12 hours via GitHub Actions:*
 
 <!-- REPO-FEED:START -->
-
 | Repository | Description | Language | Stars | Updated |
 | :--- | :--- | :---: | :---: | :---: |
-| *Awaiting next GitHub Actions sync...* | — | — | — | — |
+| [**metabase**](https://github.com/vaibhav0342/metabase) | metabase setup on eks  pod  | `Shell/Docs` | ⭐ 0 | Dec 01, 2026 |
+| [**Banking-Production-Source-Code-Backup**](https://github.com/vaibhav0342/Banking-Production-Source-Code-Backup) | Cloud & DevSecOps implementation | `Shell` | ⭐ 1 | Sep 13, 2026 |
+| [**kafdrop-k8s**](https://github.com/vaibhav0342/kafdrop-k8s) | AWS EKS + AWS MSK + Kafdrop | `Shell/Docs` | ⭐ 1 | Sep 13, 2026 |
+| [**redis-k8s**](https://github.com/vaibhav0342/redis-k8s) | How do I set up Redis on an EKS cluster, while Elasticsearch i... | `Shell/Docs` | ⭐ 1 | Sep 13, 2026 |
+| [**elastic-k8s**](https://github.com/vaibhav0342/elastic-k8s) | EKS is the recommended Kubernetes operator approach for managi... | `Shell/Docs` | ⭐ 1 | Sep 13, 2026 |
 <!-- REPO-FEED:END -->
 
 ---
@@ -105,7 +108,7 @@ flowchart LR
 ### 📡 Recent GitHub Activity
 
 <!-- ACTIVITY-FEED:START -->
-- *Awaiting next GitHub Actions sync...*
+- 🛠️ Building and automating cloud & AWS EKS infrastructure...
 <!-- ACTIVITY-FEED:END -->
 
 ---
