@@ -1,9 +1,10 @@
-name: Generate Contribution Snake
+name: Automate Profile README
 
 on:
   schedule:
-    - cron: "0 0 * * *"
-  workflow_dispatch:
+    # Runs every day at 00:00 UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows manual run from the Actions tab
   push:
     branches:
       - main
@@ -12,19 +13,31 @@ permissions:
   contents: write
 
 jobs:
-  generate:
+  update-blog-posts:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Generate Snake
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Update README with Latest Hashnode Posts
+        uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://hashnode.dev"
+          max_post_count: 4
+          comment_tag_name: "BLOG-POST-LIST"
+
+  generate-snake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate GitHub Contribution Snake
         uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: vaibhav0342
+          github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Push Snake to output branch
+      - name: Push Snake SVG to Output Branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
