@@ -1,82 +1,103 @@
 <div align="center">
 
-# `vaibhav@cloud-control-plane:~$` **Vaibhav Upare**
-### **Cloud Infrastructure • Kubernetes Orchestration • Zero-Touch CI/CD**
+# `vaibhav@devsecops-eks:~$` **Vaibhav Upare**
+### **DevSecOps & Cloud Engineer • Kubernetes (AWS EKS) • Automated CI/CD**
 
 **[LinkedIn](https://linkedin.com)** `|` **[Hashnode](https://hashnode.dev)** `|` **[Email](mailto:vaibhavupare757@gmail.com)**
 
 </div>
 
 > [!IMPORTANT]
-> **SYSTEM STATUS: `ONLINE`** — Engineering resilient multi-cloud environments, declarative GitOps pipelines, and self-healing container platforms.
+> **PIPELINE STATUS: `HEALTHY`** — Architecting shift-left DevSecOps pipelines, hardened Docker containers, Infrastructure-as-Code security scanning, and production **AWS EKS** clusters.
 
 ---
 
-### 🧭 Production Architecture Blueprint
+### 🛡️ End-to-End Jenkins DevSecOps & AWS EKS Pipeline
 
 ```mermaid
-%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#38bdf8', 'lineColor': '#38bdf8', 'secondaryColor': '#1e293b', 'tertiaryColor': '#0f172a'}}}%%
-graph TB
-    subgraph DevSecOps["🛡️ CI / GitOps Control Plane"]
-        Git["GitHub Repo"] --> Actions["GitHub Actions / Jenkins"]
-        Actions --> Scan["Security & Lint Checks"]
-        Scan --> Build["Multi-Stage Docker Build"]
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#0f172a', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#38bdf8', 'lineColor': '#38bdf8', 'secondaryColor': '#1e293b', 'tertiaryColor': '#0f172a'}}}%%
+flowchart LR
+    subgraph Source["1️⃣ Source & CI"]
+        Git["🔀 Git / GitHub"] --> Jenkins["⚙️ Jenkins Pipeline"]
     end
 
-    subgraph Runtime["☸️ Cloud Runtime (AWS / GCP / Azure)"]
-        Build --> Registry["Container Registry"]
-        Registry --> Argo["Kubernetes Cluster"]
-        Argo --> Ingress["Ingress / Load Balancer"]
+    subgraph ShiftLeft["2️⃣ Shift-Left Security & Build"]
+        Jenkins --> Sonar["🔍 SonarQube\n(SAST & Code Quality)"]
+        Sonar --> Checkov["🛡️ Checkov\n(IaC Security Scan)"]
+        Checkov --> Build["📦 App Build\n(Maven / Node / Py)"]
+        Build --> Nexus["🗄️ Sonatype Nexus\n(Artifact Repository)"]
     end
 
-    subgraph Telemetry["📡 Observability Stack"]
-        Argo -.-> Prom["Prometheus Metrics"]
-        Prom --> Graf["Grafana Dashboards & Alerts"]
+    subgraph ContainerSec["3️⃣ Container & Registry"]
+        Nexus --> Docker["🐳 Docker Build\n(Multi-Stage Image)"]
+        Docker --> Trivy["🔒 Trivy Scan\n(CVE Vulnerability Gate)"]
+        Trivy --> Registry["☁️ AWS ECR / DockerHub"]
+    end
+
+    subgraph ProdEKS["4️⃣ Production AWS EKS & Telemetry"]
+        Registry --> EKS["☸️ AWS EKS\n(Kubernetes Cluster)"]
+        EKS --> Mon["📊 Prometheus & Grafana"]
     end
 ```
 
 ---
 
-### 🗂️ Interactive Engineering Runbooks
+### 🗂️ Interactive DevSecOps & Cloud Runbooks
 
 <details>
-<summary><b>☁️ 1. Cloud & Infrastructure as Code (Click to expand)</b></summary>
+<summary><b>⚙️ 1. Jenkins CI/CD & DevSecOps Security Gates (Click to expand)</b></summary>
 <br/>
 
-* **Cloud Providers:** `AWS` (EC2, VPC, IAM, EKS, S3), `GCP` (GKE, Compute Engine), `Azure`
-* **Provisioning & State:** `Terraform` (modular architectures, remote state locking), `Linux` administration
-* **Core Focus:** High-availability VPC design, least-privilege IAM security, and reproducible environments.
+* **CI/CD Orchestration:** `Jenkins` (Declarative & Scripted Pipelines, Shared Libraries, Webhooks, RBAC)
+* **Static Code & Quality Gate:** `SonarQube` (SAST vulnerability analysis, code smells, coverage gates)
+* **IaC Policy & Misconfiguration Scan:** `Checkov` (Terraform, Dockerfile, and Kubernetes manifest compliance)
+* **Artifact & Binary Management:** `Sonatype Nexus` (Maven, npm, Docker hosted/proxy repositories)
+* **Container Vulnerability Scanning:** `Trivy` (OS package & dependency CVE scanning before registry push)
 </details>
 
 <details>
-<summary><b>🐳 2. Containers, Kubernetes & Delivery (Click to expand)</b></summary>
+<summary><b>☸️ 2. Docker, Kubernetes & AWS EKS Production Stack (Click to expand)</b></summary>
 <br/>
 
-* **Orchestration:** `Kubernetes` (Deployments, StatefulSets, Services, Ingress, HPA autoscaling)
-* **Packaging & Runtime:** `Docker` (distroless & multi-stage builds), `Helm`
-* **CI/CD Automation:** `GitHub Actions`, `Jenkins`, `Bash`, `Python`
+* **AWS Cloud & EKS:** `AWS EKS` (Managed Node Groups, IRSA, ALB Ingress Controller, VPC, IAM, ECR, S3)
+* **Kubernetes Operations:** `Deployments`, `StatefulSets`, `Helm`, `ConfigMaps/Secrets`, `HPA` Autoscaling, Network Policies
+* **Containerization:** `Docker` (Multi-stage builds, Distroless/Alpine hardening, non-root runtime security)
+* **Infrastructure as Code:** `Terraform` (Modular AWS EKS & VPC provisioning with S3 + DynamoDB state locking)
 </details>
 
 <details>
-<summary><b>📊 3. Observability & Data Layer (Click to expand)</b></summary>
+<summary><b>📊 3. Observability, Scripting & Databases (Click to expand)</b></summary>
 <br/>
 
-* **Monitoring & Alerting:** `Prometheus` (PromQL, exporters), `Grafana` (custom SLO/SLI dashboards)
-* **Databases:** `PostgreSQL`, `MySQL`, `MongoDB`
-* **Core Focus:** Proactive anomaly detection, log aggregation, and minimizing Mean Time to Recovery (MTTR).
+* **Monitoring & Alerting:** `Prometheus` (PromQL, Node/Kube-State Exporters), `Grafana` (Cluster & pod health dashboards)
+* **Automation & OS:** `Linux` (Ubuntu/RHEL administration), `Bash`, `Python`
+* **Data Layer:** `PostgreSQL`, `MySQL`, `MongoDB`
 </details>
+
+---
+
+### 📋 Pipeline Quality & Security Gates Matrix
+
+| Stage | Tool | Gate / Enforcement Action |
+| :--- | :--- | :--- |
+| **01. Checkout & Lint** | `Git` + `Jenkins` | Triggers declarative pipeline on PR/merge webhook. |
+| **02. Code Analysis** | `SonarQube` | Blocks build if Quality Gate fails (`Bugs`, `Vulnerabilities`, `Coverage`). |
+| **03. IaC Security** | `Checkov` | Scans Terraform & K8s YAML for CIS/AWS security misconfigurations. |
+| **04. Build & Archive** | `Build` + `Nexus` | Compiles application binaries and publishes versioned artifacts to Nexus. |
+| **05. Image & CVE Scan** | `Docker` + `Trivy` | Builds hardened image and fails pipeline on `HIGH` / `CRITICAL` CVEs. |
+| **06. GitOps / Deploy** | `Kubernetes` + `AWS EKS` | Rolls out zero-downtime deployment to EKS with Prometheus metrics. |
 
 ---
 
 ### ⚡ Live Automated Repository Feed
 
-*Updated automatically every 24 hours via GitHub Actions GraphQL pipeline:*
+*Updated automatically every 12 hours via GitHub Actions:*
 
 <!-- REPO-FEED:START -->
 
 | Repository | Description | Language | Stars | Updated |
 | :--- | :--- | :---: | :---: | :---: |
-| *Awaiting first GitHub Actions sync...* | — | — | — | — |
+| *Awaiting next GitHub Actions sync...* | — | — | — | — |
 <!-- REPO-FEED:END -->
 
 ---
@@ -84,7 +105,7 @@ graph TB
 ### 📡 Recent GitHub Activity
 
 <!-- ACTIVITY-FEED:START -->
-- *Run the GitHub Action workflow to populate live activity...*
+- *Awaiting next GitHub Actions sync...*
 <!-- ACTIVITY-FEED:END -->
 
 ---
