@@ -52,8 +52,8 @@ flowchart LR
     <td width="52%" valign="top">
       <h4>📝 Recent Writing</h4>
       <!-- BLOG-POST-LIST:START -->
-      - *Running workflow to fetch latest posts...*
-      <!-- BLOG-POST-LIST:END -->
+- *Writing in progress — check out [my Hashnode blog](https://hashnode.dev)!*
+<!-- BLOG-POST-LIST:END -->
     </td>
     <td width="48%" align="center" valign="middle">
       <img src="https://herokuapp.com" width="100%" />
