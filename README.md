@@ -96,7 +96,7 @@ flowchart LR
 <!-- REPO-FEED:START -->
 | Repository | Description | Language | Stars | Updated |
 | :--- | :--- | :---: | :---: | :---: |
-| [**metabase**](https://github.com/vaibhav0342/metabase) | metabase setup on eks  pod  | `Shell/Docs` | ⭐ 0 | Dec 01, 2026 |
+| [**metabase**](https://github.com/vaibhav0342/metabase) | metabase setup on eks  pod  | `Dockerfile` | ⭐ 0 | Dec 01, 2026 |
 | [**Banking-Production-Source-Code-Backup**](https://github.com/vaibhav0342/Banking-Production-Source-Code-Backup) | Cloud & DevSecOps implementation | `Shell` | ⭐ 1 | Sep 13, 2026 |
 | [**kafdrop-k8s**](https://github.com/vaibhav0342/kafdrop-k8s) | AWS EKS + AWS MSK + Kafdrop | `Shell/Docs` | ⭐ 1 | Sep 13, 2026 |
 | [**redis-k8s**](https://github.com/vaibhav0342/redis-k8s) | How do I set up Redis on an EKS cluster, while Elasticsearch i... | `Shell/Docs` | ⭐ 1 | Sep 13, 2026 |
@@ -108,7 +108,11 @@ flowchart LR
 ### 📡 Recent GitHub Activity
 
 <!-- ACTIVITY-FEED:START -->
-- 🛠️ Building and automating cloud & AWS EKS infrastructure...
+- 🚀 Pushed **0** commit(s) to [vaibhav0342/vaibhav0342](https://github.comvaibhav0342/vaibhav0342)
+- 🚀 Pushed **0** commit(s) to [vaibhav0342/vaibhav0342](https://github.comvaibhav0342/vaibhav0342)
+- ✨ Created new branch in [vaibhav0342/metabase](https://github.comvaibhav0342/metabase)
+- 🚀 Pushed **0** commit(s) to [vaibhav0342/vaibhav0342](https://github.comvaibhav0342/vaibhav0342)
+- 🚀 Pushed **0** commit(s) to [vaibhav0342/vaibhav0342](https://github.comvaibhav0342/vaibhav0342)
 <!-- ACTIVITY-FEED:END -->
 
 ---
